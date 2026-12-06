@@ -1,0 +1,41 @@
+flowchart LR
+    subgraph UI["Website Interface (App.tsx)"]
+        Header["Header.tsx"]
+        Lang["LanguageSwitcher.tsx"]
+        Section["Section.tsx"]
+        Coursework["CourseworkList.tsx"]
+        Project["ProjectCard.tsx"]
+        Img["PlaceholderImage.tsx"]
+        Footer["Footer.tsx"]
+    end
+
+    subgraph Data["Content & Translation Data (src/content/translations/)"]
+        Types["types.ts"]
+        Index["index.ts (localStorage + fallback)"]
+        EN["en.ts"]
+        RU["ru.ts"]
+        KZ["kz.ts"]
+    end
+
+    subgraph Assets["Styles & Static Assets"]
+        CSS["src/styles/global.css"]
+        Images["public/images/*.png"]
+        Favicon["public/favicon.svg"]
+    end
+
+    Header --> Lang
+    Header -->|Anchor links| Section
+    Footer -->|Anchor links| Section
+    Section --> Coursework
+    Section --> Project
+    Project --> Img
+    UI --> Index
+    Index --> EN
+    Index --> RU
+    Index --> KZ
+    EN --> Types
+    RU --> Types
+    KZ --> Types
+    UI --> CSS
+    Img --> Images
+    UI --> Favicon

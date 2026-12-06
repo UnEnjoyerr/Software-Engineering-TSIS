@@ -1,0 +1,22 @@
+flowchart TD
+    Root["Portfolio Single-Page App (index.html)"]
+    Header["Header: Brand + Navigation + Language Switcher (EN / RU / KZ)"]
+    Home["#home — Introduction & Profile Placeholder"]
+    Edu["#education — KBTU, School №89 & 20 Completed Courses"]
+    Interests["#interests — Music, Gaming, Game Dev, Aikido"]
+    Projects["#projects — Cornerless (UE) & MMS (Roblox)"]
+    Career["#career — Career Goals"]
+    Contact["#contact — Contact Placeholders (Email, GitHub, LinkedIn)"]
+    Footer["Footer — Copyright & Section Links"]
+
+    Root --> Header
+    Root --> Home
+    Root --> Edu
+    Root --> Interests
+    Root --> Projects
+    Root --> Career
+    Root --> Contact
+    Root --> Footer
+
+    Home -->|Primary CTA| Projects
+    Home -->|Secondary CTA| Edu

@@ -1,0 +1,25 @@
+sequenceDiagram
+    actor Visitor
+    participant Browser as Browser / localStorage
+    participant App as React App (App.tsx)
+    participant I18n as Translation Store (en / ru / kz)
+
+    Note over Visitor,I18n: First Visit (No stored language)
+    Visitor->>Browser: Opens portfolio URL
+    Browser->>App: Mounts App component
+    App->>Browser: Reads localStorage("portfolio_language")
+    Browser-->>App: null (missing or invalid)
+    App->>I18n: Loads DEFAULT_LANGUAGE ("en")
+    I18n-->>App: English content
+    App->>Browser: Sets <html lang="en">, title, meta description & renders page
+
+    Note over Visitor,I18n: Language Switching
+    Visitor->>App: Clicks "RU" or "KZ" in LanguageSwitcher
+    App->>I18n: Requests translations[selectedLanguage]
+    I18n-->>App: Translated content (preserving scroll position)
+    App->>Browser: Saves localStorage("portfolio_language", selectedLanguage)
+    App->>Browser: Updates <html lang>, title & meta description
+
+    Note over Visitor,I18n: Section Navigation
+    Visitor->>App: Clicks navigation link (e.g., #projects)
+    App->>Browser: Smoothly scrolls to target section anchor
